@@ -230,14 +230,26 @@ list* forend(for_attr* f, int bodylabel, list* body){
 
 int main ( int argc, char *argv[] )
 {
-    if (argc > 1) {
-        yyin = fopen(argv[1],"r");
+    int cfgmode = 0;
+    char* file = NULL;
+    for (int i = 1; i < argc; ++i) {
+        if (!strcmp(argv[i], "-cfg")) cfgmode = 1;
+        else file = argv[i];
+    }
+    if (file) {
+        yyin = fopen(file,"r");
         if (yyin == NULL) {
-            fprintf(stderr, "*** Error: cannot open %s\n", argv[1]);
+            fprintf(stderr, "*** Error: cannot open %s\n", file);
             exit(1);
         }
     }
     if (yyparse()) exit(1);
-    quadPrintAll();
+    if (cfgmode) {
+        buildcfg();
+        if (checkcfg()) exit(1);
+        cfgprint(stdout);
+    } else {
+        quadPrintAll();
+    }
     exit(0);
 }

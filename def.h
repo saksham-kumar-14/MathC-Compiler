@@ -1,3 +1,4 @@
+#include <stdio.h>
 #define MAXENT 100005
 
 typedef struct _stentry {
@@ -39,6 +40,25 @@ typedef struct for_attr{
     list* truelist;
     list* falselist;
 } for_attr;
+
+typedef struct block{
+    int id;
+    int start, end;      /* quad index range, inclusive */
+    int succ[2], nsucc;
+    int *pred, npred;
+} block;
+
+#define CFG_EXIT (-2)    /* pseudo successor: program exit */
+
+extern block BB[MAXENT];
+extern int nblock;
+
+int is_jump(quadentry* q);
+int is_cond_jump(quadentry* q);
+int jump_target(quadentry* q);
+void buildcfg();
+int checkcfg();
+void cfgprint(FILE* f);
 
 extern stentry ST[MAXENT];
 extern int nstentry;

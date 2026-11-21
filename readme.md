@@ -1,0 +1,12 @@
+# TODO
+- [x] Lexing
+- [x] parsing
+- [x] IC gen
+- [x] Basic blocks
+- [ ] Quad interpreter
+- [ ] Tests
+- [ ] Local optimisations
+- [ ] Global optimisations
+- [ ] loops and SSA
+- [ ] backend
+- [ ] and more ...

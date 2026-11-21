@@ -1,0 +1,10 @@
+x = 5;
+if (x < 10) { a = 1; } else { a = 2; }
+if (x > 10) { b = 1; } else { b = 2; }
+if (x == 5) { c = 1; }
+if (x != 5) { d = 1; } else { d = 0; }
+if (x <= 5 && x >= 5) { e = 1; } else { e = 0; }
+if (x < 0 || x > 4) { f = 1; } else { f = 0; }
+if (!(x < 0)) { g = 1; } else { g = 0; }
+if ((x < 0 || x > 4) && x != 5) { h = 1; } else { h = 0; }
+if (x < 0 || x > 4 && x != 5) { k = 1; } else { k = 0; }

@@ -1,0 +1,10 @@
+x : int = 5
+a : int = 1
+b : int = 2
+c : int = 1
+d : int = 0
+e : int = 1
+f : int = 1
+g : int = 1
+h : int = 0
+k : int = 0

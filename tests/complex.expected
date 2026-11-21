@@ -1,0 +1,5 @@
+c : cpx = 1@2
+d : cpx = -3@4
+e : cpx = 0@4
+f : cpx = 0@0
+g : cpx = 1@0

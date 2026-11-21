@@ -59,6 +59,8 @@ int jump_target(quadentry* q);
 void buildcfg();
 int checkcfg();
 void cfgprint(FILE* f);
+void interp_run();
+void interp_dump();
 
 extern stentry ST[MAXENT];
 extern int nstentry;

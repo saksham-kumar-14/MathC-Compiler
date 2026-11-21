@@ -3,8 +3,8 @@
 - [x] parsing
 - [x] IC gen
 - [x] Basic blocks
-- [ ] Quad interpreter
-- [ ] Tests
+- [x] Quad interpreter
+- [x] Tests
 - [ ] Local optimisations
 - [ ] Global optimisations
 - [ ] loops and SSA

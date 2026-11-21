@@ -1,0 +1,4 @@
+a : flt = 3.5
+b : int = 1
+c : flt = 4
+d : rtl = 7//2

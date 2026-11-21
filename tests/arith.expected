@@ -1,0 +1,8 @@
+a : int = 14
+b : int = 20
+c : int = 1
+d : int = 2
+e : flt = 2.5
+f : int = -3
+g : flt = 3.5
+h : flt = 7

@@ -13,3 +13,5 @@ result
 .DS_Store
 .vscode/
 *.swp
+out.ll
+prog

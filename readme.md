@@ -8,5 +8,6 @@
 - [ ] Local optimisations
 - [ ] Global optimisations
 - [ ] loops and SSA
-- [ ] backend
+- [x] LLVM IR backend (`./a.out -llvm`, links with `rt.c`; ints, floats, rationals, complex, arrays)
+- [ ] native backend / own codegen
 - [ ] and more ...

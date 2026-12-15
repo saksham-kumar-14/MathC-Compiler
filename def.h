@@ -61,6 +61,7 @@ int checkcfg();
 void cfgprint(FILE* f);
 void interp_run();
 void interp_dump();
+void emit_llvm(FILE* f);
 
 extern stentry ST[MAXENT];
 extern int nstentry;

@@ -15,6 +15,7 @@
             gnumake
             bison
             flex
+            clang
           ];
         };
       });

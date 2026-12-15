@@ -230,11 +230,12 @@ list* forend(for_attr* f, int bodylabel, list* body){
 
 int main ( int argc, char *argv[] )
 {
-    int cfgmode = 0, runmode = 0;
+    int cfgmode = 0, runmode = 0, llvmmode = 0;
     char* file = NULL;
     for (int i = 1; i < argc; ++i) {
         if (!strcmp(argv[i], "-cfg")) cfgmode = 1;
         else if (!strcmp(argv[i], "-run")) runmode = 1;
+        else if (!strcmp(argv[i], "-llvm")) llvmmode = 1;
         else file = argv[i];
     }
     if (file) {
@@ -249,6 +250,10 @@ int main ( int argc, char *argv[] )
         buildcfg();
         if (checkcfg()) exit(1);
         cfgprint(stdout);
+    } else if (llvmmode) {
+        buildcfg();
+        if (checkcfg()) exit(1);
+        emit_llvm(stdout);
     } else if (runmode) {
         interp_run();
         interp_dump();

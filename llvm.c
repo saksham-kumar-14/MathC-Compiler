@@ -5,16 +5,6 @@
 #include <stdarg.h>
 #include "def.h"
 
-/*
- * LLVM IR backend: quads -> textual .ll (opaque pointers, LLVM >= 15).
- *
- *   int -> i64   flt -> double   rtl -> { i64, i64 }   cpx -> { double, double }
- *
- * Every named operand (variable or temp) is an alloca, one per type it is used at;
- * `opt -passes=mem2reg` turns them into SSA. Rational arithmetic and the final
- * dump live in rt.c. Semantics follow interpret.c (the reference).
- */
-
 #define ARRAY_CAP 1048576      /* elements per array (16 bytes each, zero-initialised) */
 
 enum { T_INT, T_RTL, T_FLT, T_CPX };
@@ -30,7 +20,7 @@ typedef struct {
     int isint;
     long long iv;
     double fv;
-    int id;         /* cell id (K_GETARR/K_STRARR: array id for the array operand) */
+    int id;
 } operand;
 
 typedef struct {
@@ -79,8 +69,6 @@ static int decode_rel(const char* s){
     return -1;
 }
 
-/* ---------------- analysis: decode quads, register cells and arrays ---------------- */
-
 static int cell_of(const char* name, int ty){
     int i;
     for(i = 0; i < ncells; ++i) if(!strcmp(cells[i].name, name)) break;
@@ -100,7 +88,6 @@ static int arr_of(const char* name){
     return narrs++;
 }
 
-/* ty >= 0: a scalar operand read or written as ty; ty < 0: array name */
 static operand decode_operand(int pc, const char* s, int ty){
     operand o;
     memset(&o, 0, sizeof(o));
@@ -131,7 +118,7 @@ static void decode(int pc){
     int n = strlen(op);
     int ty = tycode(op[0]);
     int sub = -1;
-    int ta = -1, tb = -1, tr = -1;      /* types the operands are accessed at */
+    int ta = -1, tb = -1, tr = -1;
     memset(in, 0, sizeof(*in));
 
     if(!strcmp(op, "jmp")){
@@ -172,7 +159,6 @@ static void decode(int pc){
         die(pc, "unknown operation");
     }
 
-    /* array ops: the array operand is a name, not a scalar */
     if(in->kind == K_GETARR){
         in->a = decode_operand(pc, q->arg1, -1);
         in->b = decode_operand(pc, q->arg2, tb);
@@ -194,8 +180,6 @@ static void decode(int pc){
         in->r = decode_operand(pc, q->result, tr);
     }
 }
-
-/* ---------------- emission helpers ---------------- */
 
 typedef struct { char s[160]; } val;
 
@@ -222,7 +206,6 @@ static val reg(){ return V("%%r%d", nreg++); }
 static char* strs[MAXENT];
 static int nstrs;
 
-/* interned string constant; returns its global name */
 static val strconst(const char* s){
     int i;
     for(i = 0; i < nstrs; ++i) if(!strcmp(strs[i], s)) break;
@@ -294,7 +277,6 @@ static val pair(int ty, val a, val b){
     return t1;
 }
 
-/* branch to a failure block when cond holds; msg is a ptr-valued expression */
 static void fail_if(int pc, val cond, const char* msg){
     int n = nlabel++;
     val op = strconst(QT[pc].op);
@@ -305,7 +287,6 @@ static void fail_if(int pc, val cond, const char* msg){
     fprintf(out, "cont%d:\n", n);
 }
 
-/* unconditional failure; execution "continues" in a dead block so the IR stays well-formed */
 static void fail_always(int pc, const char* msg){
     val op = strconst(QT[pc].op), m = strconst(msg);
     emit("call void @rt_fail(i32 %d, ptr %s, ptr %s)", 1000 + pc, op.s, m.s);
@@ -441,7 +422,6 @@ static int elem_width(int ty){
     return ty == T_INT ? 4 : ty == T_CPX ? 16 : 8;
 }
 
-/* byte offset -> checked element index, then pointer to the 16-byte cell */
 static val elem_ptr(int pc, int arr, int ty, val off, val* idxout){
     int w = elem_width(ty);
     val neg = reg(), rem = bin("srem", "i64", off, V("%d", w)), unal = reg();
@@ -466,8 +446,6 @@ static void label_of(char* buf, int target){
     if(target >= nquad) strcpy(buf, "exit");
     else sprintf(buf, "bb%d", lblock[target]);
 }
-
-/* ---------------- per-quad code generation ---------------- */
 
 static void gen(int pc){
     inst* in = &prog[pc];

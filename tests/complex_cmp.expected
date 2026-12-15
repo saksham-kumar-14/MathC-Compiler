@@ -1,0 +1,7 @@
+c : cpx = 1@2
+d : cpx = 3@4
+w : int = 1
+v : int = 2
+u : int = 2
+t : int = 1
+C[cpx] = {0@0, 0@0, -5@10}
